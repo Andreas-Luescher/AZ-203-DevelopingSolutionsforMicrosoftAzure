@@ -28,15 +28,21 @@ namespace AdventureWorks.Web.Pages
 
         public async Task OnGetAsync(Guid? add)
         {
-            if (_settings.CartAvailable)
+            if (!_settings.CartAvailable)
             {
-                if (add.HasValue)
+                return;
+            }
+
+            if (add.HasValue)
+            {
+                Product product = await _productContext.FindProductAsync(add.Value);
+                if (product != null)
                 {
-                    Product product = await _productContext.FindProductAsync(add.Value);
                     await _checkoutContext.AddProductToCartAsync(_settings.UniqueIdentifier, product);
                 }
-                this.Products = await _checkoutContext.GetProductsInCartAsync(_settings.UniqueIdentifier);
             }
+
+            Products = await _checkoutContext.GetProductsInCartAsync(_settings.UniqueIdentifier);
         }
 
         public async Task<ActionResult> OnPostClearAsync()
