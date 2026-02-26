@@ -1,58 +1,209 @@
 @page
 @model IndexModel
+@{
+    ViewData["Title"] = "Contoso Photo Flow";
+    var thumbnailCount = Model.ThumbnailImageList?.Count ?? 0;
+    var fullImageCount = Model.FullImageList?.Count ?? 0;
+    var totalImages = thumbnailCount + fullImageCount;
+    var hasThumbnails = thumbnailCount > 0;
+    var stepTwoStatus = hasThumbnails ? "Ready for review" : "Waiting for uploads";
+    var stepTwoBadgeClass = hasThumbnails ? "badge-success" : "badge-warning";
+}
 
-<nav class="navbar navbar-dark bg-dark">
-    <span class="navbar-brand mb-0 h1">Contoso Photo Gallery</span>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1">Contoso Photo Flow</span>
+        <span class="badge badge-pill badge-info text-uppercase">Flow improve live — Teil 2</span>
+    </div>
 </nav>
-<div class="mx-5 mb-5">
-    <div class="card">
-        <div class="card-header text-dark">
-            Upload a new image
+
+<div class="container py-5">
+    <div class="row align-items-center mb-4">
+        <div class="col-lg-8">
+            <p class="text-uppercase text-muted small mb-1">Status · Step two UI</p>
+            <h1 class="display-4 text-light">Curate thumbnails before the gallery goes live</h1>
+            <p class="lead text-secondary">Keep the flow moving by uploading source images, validating the generated thumbnails, and only then promoting the high fidelity assets to the live wall.</p>
         </div>
-        <div class="card-body">
-            <form method="post" enctype="multipart/form-data">
-                <div class="custom-file">
-                    <input type="file" class="custom-file-input" asp-for="Upload">
-                    <label class="custom-file-label">Choose image</label>
+        <div class="col-lg-4">
+            <div class="card bg-gradient-primary text-white shadow">
+                <div class="card-body">
+                    <p class="text-uppercase small mb-2">Live metrics</p>
+                    <div class="d-flex justify-content-between align-items-baseline">
+                        <div>
+                            <div class="h1 mb-0">@thumbnailCount</div>
+                            <small class="text-uppercase">thumbnails ready</small>
+                        </div>
+                        <div class="text-right">
+                            <div class="h4 mb-0">@fullImageCount</div>
+                            <small class="text-uppercase">full images</small>
+                        </div>
+                    </div>
+                    <hr class="border-light" />
+                    <p class="small mb-0">Last sync · @DateTime.UtcNow.ToString("HH:mm 'UTC'")</p>
+                    <p class="small mb-0">Next gate · Step 2 review</p>
                 </div>
-                <button type="submit" class="btn btn-secondary">Upload</button>
-            </form>
+            </div>
         </div>
     </div>
-    <h1 class="display-1">Thumbnails</h1>
-    @if (Model.ThumbnailImageList.Count > 0)
-    {
-        <div class="d-flex justify-content-around">
-            @foreach (string imageUrl in Model.ThumbnailImageList)
+
+    <section class="card shadow border-0 mb-4">
+        <div class="card-header bg-transparent border-0 pt-4 pb-0">
+            <span class="badge badge-pill badge-secondary mr-2">Step 1</span>
+            <span class="font-weight-bold">Upload the hero image</span>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Drop in a new asset to trigger the background resize function app. Supported formats: JPEG and PNG under 10 MB.</p>
+            <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                <div class="custom-file mb-3">
+                    <input type="file" class="custom-file-input" asp-for="Upload" required>
+                    <label class="custom-file-label">Choose image</label>
+                </div>
+                <div class="d-flex align-items-center">
+                    <button type="submit" class="btn btn-primary mr-3">Start upload</button>
+                    <small class="text-muted">Average processing time: 7s · Keep this tab open</small>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="card shadow-lg border-primary mb-4 step-two-card">
+        <div class="card-header bg-transparent border-primary d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+                <span class="badge badge-pill badge-primary mr-2">Step 2</span>
+                <span class="font-weight-bold">Thumbnail quality gate</span>
+            </div>
+            <div>
+                <span class="badge badge-pill @stepTwoBadgeClass">@stepTwoStatus</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="mb-4 text-muted">Review every generated thumbnail to ensure crop, lighting, and subject focus align with Contoso's live gallery standards.</p>
+
+            <div class="row text-center mb-4">
+                <div class="col-sm-4 mb-3">
+                    <div class="h2 mb-0">@thumbnailCount</div>
+                    <small class="text-uppercase text-muted">Ready for review</small>
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <div class="h2 mb-0">@fullImageCount</div>
+                    <small class="text-uppercase text-muted">Full resolution</small>
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <div class="h2 mb-0">@totalImages</div>
+                    <small class="text-uppercase text-muted">Total assets tracked</small>
+                </div>
+            </div>
+
+            @if (hasThumbnails)
             {
-                <li class="media d-flex justify-content-center align-items-center border border-light rounded bg-light" style="height: 250px; width: 250px;">
-                    <img src="@imageUrl" />
-                </li>
+                var index = 1;
+                <div class="row">
+                    @foreach (var imageUrl in Model.ThumbnailImageList)
+                    {
+                        <div class="col-sm-6 col-lg-4 mb-4">
+                            <div class="card border-0 shadow-sm h-100 position-relative overflow-hidden">
+                                <div class="thumbnail-ribbon">@index</div>
+                                <img src="@imageUrl" class="card-img-top" alt="Thumbnail preview @index" />
+                                <div class="card-body">
+                                    <h6 class="text-uppercase text-muted mb-1">Status</h6>
+                                    <p class="mb-0 text-success font-weight-bold">Synced</p>
+                                </div>
+                            </div>
+                        </div>
+                        index++;
+                    }
+                </div>
             }
-        </div>
-    }
-    else
-    {
-        <div class="alert alert-warning" role="alert">
-            No Thumbnail Images Found
-        </div>
-    }
-    <h1 class="display-1">Full Images</h1>
-    @if (Model.FullImageList.Count > 0)
-    {
-        <div class="card-columns">
-            @foreach (string imageUrl in Model.FullImageList)
+            else
             {
-                <div class="card">
-                    <img src="@imageUrl" class="img-fluid" />
+                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                    <span class="mr-3">🚦</span>
+                    <div>
+                        <strong>Waiting for the first thumbnail.</strong>
+                        <div class="text-muted">Upload an image above to kick off the resize worker.</div>
+                    </div>
+                </div>
+            }
+
+            <div class="mt-4">
+                <h6 class="text-uppercase text-muted">Quality checklist</h6>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Crop keeps subject centered
+                        <span class="badge badge-pill badge-success">Auto</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Lighting + saturation baseline
+                        <span class="badge badge-pill badge-success">Pass</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Manual review completed
+                        <span class="badge badge-pill badge-secondary">Pending</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card shadow border-0 mb-5">
+        <div class="card-header bg-transparent border-0 pt-4 pb-0">
+            <span class="badge badge-pill badge-secondary mr-2">Step 3</span>
+            <span class="font-weight-bold">Publish the full gallery</span>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">The full-resolution assets automatically mirror the approved thumbnails. Once you're confident, continue to the deployment ring.</p>
+            @if (Model.FullImageList?.Count > 0)
+            {
+                <div class="row">
+                    @foreach (var imageUrl in Model.FullImageList)
+                    {
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card border-0 shadow-sm">
+                                <img src="@imageUrl" class="card-img-top" alt="Full image preview" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info" role="alert">
+                    No full images found yet. Thumbnails will populate this section once step two is complete.
                 </div>
             }
         </div>
-    }
-    else
-    {
-        <div class="alert alert-warning" role="alert">
-            No Full Images Found
-        </div>
-    }
+    </section>
 </div>
+
+<style>
+    body {
+        background-color: #0f1116;
+        color: #f0f2f5;
+        min-height: 100vh;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #1c7ed6 0%, #845ef7 100%);
+    }
+
+    .step-two-card .thumbnail-ribbon {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .step-two-card .card-img-top {
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .navbar .badge-info {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+</style>
