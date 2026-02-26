@@ -9,6 +9,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdventureWorks.Context", "A
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdventureWorks.Web", "AdventureWorks.Web\AdventureWorks.Web.csproj", "{4AAD0F5D-C7E4-41E8-B9A4-EE1F28CB2978}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdventureWorks.Web.Tests", "AdventureWorks.Web.Tests\AdventureWorks.Web.Tests.csproj", "{D37E3BC4-2151-4C98-9566-CA455EE36C28}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{4AAD0F5D-C7E4-41E8-B9A4-EE1F28CB2978}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4AAD0F5D-C7E4-41E8-B9A4-EE1F28CB2978}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4AAD0F5D-C7E4-41E8-B9A4-EE1F28CB2978}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D37E3BC4-2151-4C98-9566-CA455EE36C28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D37E3BC4-2151-4C98-9566-CA455EE36C28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D37E3BC4-2151-4C98-9566-CA455EE36C28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D37E3BC4-2151-4C98-9566-CA455EE36C28}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -23,19 +23,36 @@ namespace AdventureWorks.Web.Pages
         [BindProperty, Required(ErrorMessage = "Please select a product.")]
         public string SelectedProductId { get; set; } = String.Empty;
 
-        public async Task OnGetAsync(Guid id)
+        public async Task<IActionResult> OnGetAsync(Guid id)
         {
-            this.Model = await _productContext.FindModelAsync(id);
+            Model = await _productContext.FindModelAsync(id);
+            if (Model == null)
+            {
+                return NotFound();
+            }
+
+            return Page();
         }
 
-        public async Task<ActionResult> OnPostAsync(Guid id)
+        public async Task<IActionResult> OnPostAsync(Guid id)
         {
+            Model = await _productContext.FindModelAsync(id);
+            if (Model == null)
+            {
+                return NotFound();
+            }
+
             if (!ModelState.IsValid)
             {
-                this.Model = await _productContext.FindModelAsync(id);
                 return Page();
             }
-            Guid selectedProductId = Guid.Parse(this.SelectedProductId);
+
+            if (!Guid.TryParse(SelectedProductId, out Guid selectedProductId))
+            {
+                ModelState.AddModelError(nameof(SelectedProductId), "Invalid product selection.");
+                return Page();
+            }
+
             return RedirectToPage(nameof(Cart), new { add = selectedProductId });
         }
     }
