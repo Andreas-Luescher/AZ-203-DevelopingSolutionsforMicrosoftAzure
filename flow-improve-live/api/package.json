@@ -1,0 +1,26 @@
+{
+  "name": "flow-improve-api",
+  "version": "0.1.0",
+  "description": "Reference API for tracking flow-improve-live steps",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "flow",
+    "api",
+    "demo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2",
+    "vitest": "^1.6.0"
+  }
+}
