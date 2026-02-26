@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "updatedAt": "2026-02-20T15:00:00.000Z",
+  "flows": [
+    {
+      "id": "flow-improve-live",
+      "name": "Flow Improve Live",
+      "priority": 1,
+      "owner": "Zoe Martinez",
+      "tags": ["live", "demo"],
+      "steps": [
+        {
+          "id": "api",
+          "label": "Step 1 · API",
+          "status": "pending",
+          "order": 1,
+          "owner": "Backend",
+          "notes": "Awaiting spec sign-off"
+        },
+        {
+          "id": "ui",
+          "label": "Step 2 · UI",
+          "status": "pending",
+          "order": 2,
+          "owner": "Frontend",
+          "notes": "Blocked until API contract is final"
+        },
+        {
+          "id": "qa",
+          "label": "Step 3 · QA",
+          "status": "pending",
+          "order": 3,
+          "owner": "QA",
+          "notes": "Needs automated regression"
+        }
+      ]
+    },
+    {
+      "id": "flow-v3-chain",
+      "name": "Flow V3 Chain",
+      "priority": 2,
+      "owner": "Kai Thompson",
+      "tags": ["experiment"],
+      "steps": [
+        {
+          "id": "api",
+          "label": "Workflow API",
+          "status": "active",
+          "order": 1,
+          "owner": "Services",
+          "notes": "Building contract tests"
+        },
+        {
+          "id": "ui",
+          "label": "Admin UI",
+          "status": "blocked",
+          "order": 2,
+          "owner": "Design",
+          "notes": "Waiting on components"
+        },
+        {
+          "id": "qa",
+          "label": "Systems QA",
+          "status": "pending",
+          "order": 3,
+          "owner": "QA",
+          "notes": "Load plan drafted"
+        }
+      ]
+    }
+  ]
+}
