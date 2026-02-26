@@ -30,9 +30,9 @@ namespace Web
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddSingleton<Options>(Configuration.Get<Options>());
-            services.AddSingleton<HttpClient>(new HttpClient());
-            services.AddMvc();
+            services.AddSingleton(Configuration.Get<Options>());
+            services.AddSingleton(new HttpClient());
+            services.AddMvc(options => options.EnableEndpointRouting = false);
         }
 
         public void Configure(IApplicationBuilder app)
